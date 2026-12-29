@@ -1,0 +1,256 @@
+{
+  "hardware": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel (12 threads)",
+  "seed": 42,
+  "train_rows": 4736000,
+  "val_rows": 128000,
+  "test_rows": 128000,
+  "train_zero_sale_pct": 4.32,
+  "slow_sellers_count": 39,
+  "total_series": 32000,
+  "train_origins_count": 34,
+  "assembled_train_rows": 4352000,
+  "best_model": "xgb_tweedie",
+  "models": [
+    {
+      "Model": "Baseline (Last-4-Weeks Avg)",
+      "Features": "avg4 only",
+      "Train_Time_s": 0.0,
+      "WAPE": 38.0364,
+      "MAE": 18.136,
+      "RMSE": 41.5686,
+      "Bias_pct": -12.1874,
+      "RMSLE": 0.6077,
+      "Total_Actual": 6103113.0,
+      "Total_Pred": 5359305.0
+    },
+    {
+      "Model": "LightGBM Tweedie (best_iter=169)",
+      "Features": "All (51 features)",
+      "Train_Time_s": 105.28,
+      "WAPE": 26.4189,
+      "MAE": 12.5967,
+      "RMSE": 26.1999,
+      "Bias_pct": -0.7349,
+      "RMSLE": 0.4969,
+      "Total_Actual": 6103113.0,
+      "Total_Pred": 6058259.82
+    },
+    {
+      "Model": "XGBoost Tweedie (best_iter=699)",
+      "Features": "All (51 features)",
+      "Train_Time_s": 331.96,
+      "WAPE": 25.4504,
+      "MAE": 12.1349,
+      "RMSE": 24.9624,
+      "Bias_pct": 0.8875,
+      "RMSLE": 0.4911,
+      "Total_Actual": 6103113.0,
+      "Total_Pred": 6157275.4
+    },
+    {
+      "Model": "LightGBM Poisson (best_iter=259)",
+      "Features": "All (51 features)",
+      "Train_Time_s": 141.68,
+      "WAPE": 26.5132,
+      "MAE": 12.6417,
+      "RMSE": 26.1241,
+      "Bias_pct": -0.8486,
+      "RMSLE": 0.4985,
+      "Total_Actual": 6103113.0,
+      "Total_Pred": 6051320.68
+    },
+    {
+      "Model": "LightGBM Tweedie (NO Promo/Price, iter=66)",
+      "Features": "Without Promo/Price (36 features)",
+      "Train_Time_s": 50.84,
+      "WAPE": 34.5704,
+      "MAE": 16.4833,
+      "RMSE": 38.026,
+      "Bias_pct": -6.0022,
+      "RMSLE": 0.5808,
+      "Total_Actual": 6103113.0,
+      "Total_Pred": 5736791.08
+    },
+    {
+      "Model": "Blend (50% LGB Tweedie + 50% XGB Tweedie)",
+      "Features": "All (51 features)",
+      "Train_Time_s": 437.24,
+      "WAPE": 25.626,
+      "MAE": 12.2186,
+      "RMSE": 25.1391,
+      "Bias_pct": 0.0763,
+      "RMSLE": 0.4922,
+      "Total_Actual": 6103113.0,
+      "Total_Pred": 6107767.61
+    }
+  ],
+  "ablation_delta_wape_pp": 8.1515,
+  "ablation_delta_mae": 3.8866,
+  "horizon_breakdown": {
+    "Week+1": {
+      "WAPE": 25.8029,
+      "MAE": 10.593,
+      "RMSE": 20.6163,
+      "Bias_pct": 5.7112,
+      "RMSLE": 0.5016,
+      "Total_Actual": 1313709.0,
+      "Total_Pred": 1388738.14,
+      "Baseline_WAPE": 37.1616
+    },
+    "Week+2": {
+      "WAPE": 26.1259,
+      "MAE": 11.1541,
+      "RMSE": 22.0544,
+      "Bias_pct": 6.3576,
+      "RMSLE": 0.5056,
+      "Total_Actual": 1366203.0,
+      "Total_Pred": 1453060.59,
+      "Baseline_WAPE": 37.6973
+    },
+    "Week+3": {
+      "WAPE": 25.0058,
+      "MAE": 13.3469,
+      "RMSE": 28.4794,
+      "Bias_pct": -3.9045,
+      "RMSLE": 0.4809,
+      "Total_Actual": 1707998.0,
+      "Total_Pred": 1641309.78,
+      "Baseline_WAPE": 38.6161
+    },
+    "Week+4": {
+      "WAPE": 25.0852,
+      "MAE": 13.4457,
+      "RMSE": 27.7485,
+      "Bias_pct": -2.3925,
+      "RMSLE": 0.4758,
+      "Total_Actual": 1715203.0,
+      "Total_Pred": 1674166.89,
+      "Baseline_WAPE": 38.3993
+    }
+  },
+  "error_breakdown": {
+    "Slow Sellers": {
+      "n_rows": 156,
+      "WAPE": 122.719,
+      "MAE": 1.2115,
+      "RMSE": 1.3997,
+      "Bias_pct": 59.4677,
+      "RMSLE": 0.7032,
+      "Total_Actual": 154.0,
+      "Total_Pred": 245.58,
+      "Baseline_WAPE": 118.8312
+    },
+    "Regular Sellers": {
+      "n_rows": 127844,
+      "WAPE": 25.448,
+      "MAE": 12.1482,
+      "RMSE": 24.9776,
+      "Bias_pct": 0.886,
+      "RMSLE": 0.4908,
+      "Total_Actual": 6102959.0,
+      "Total_Pred": 6157029.82,
+      "Baseline_WAPE": 38.0344
+    },
+    "Promo Weeks": {
+      "n_rows": 55162,
+      "WAPE": 25.0541,
+      "MAE": 14.9903,
+      "RMSE": 30.899,
+      "Bias_pct": 0.6172,
+      "RMSLE": 0.47,
+      "Total_Actual": 3300439.0,
+      "Total_Pred": 3320808.61,
+      "Baseline_WAPE": 40.6464
+    },
+    "Non-Promo Weeks": {
+      "n_rows": 72838,
+      "WAPE": 25.9171,
+      "MAE": 9.9724,
+      "RMSE": 19.2865,
+      "Bias_pct": 1.2057,
+      "RMSLE": 0.5066,
+      "Total_Actual": 2802674.0,
+      "Total_Pred": 2836466.79,
+      "Baseline_WAPE": 34.9629
+    },
+    "Zero-Sale Actual": {
+      "n_rows": 4579,
+      "WAPE": NaN,
+      "MAE": 4.7935,
+      "RMSE": 6.1586,
+      "Bias_pct": NaN,
+      "RMSLE": 1.6856,
+      "Total_Actual": 0.0,
+      "Total_Pred": 21949.46,
+      "Baseline_WAPE": NaN
+    },
+    "Non-Zero Actual": {
+      "n_rows": 123421,
+      "WAPE": 25.0908,
+      "MAE": 12.4073,
+      "RMSE": 25.3935,
+      "Bias_pct": 0.5278,
+      "RMSLE": 0.3805,
+      "Total_Actual": 6103113.0,
+      "Total_Pred": 6135325.94,
+      "Baseline_WAPE": 37.6898
+    }
+  },
+  "largest_miss": {
+    "id": "R4136398",
+    "awal_pekan": "2024-11-25",
+    "cabang": "C12",
+    "produk": "P42140",
+    "horizon": 4,
+    "diskon_persen": 30.0,
+    "pajangan_utama": 0,
+    "acara_cabang": 0,
+    "actual_unit": 2114.0,
+    "pred_unit": 1325.61,
+    "abs_err": 788.39,
+    "RMSE_with_miss": 24.9624,
+    "RMSE_without_miss": 24.865,
+    "RMSE_delta_from_1_row": 0.0974,
+    "MAE_with_miss": 12.1349,
+    "MAE_without_miss": 12.1288,
+    "WAPE_with_miss": 25.4504,
+    "WAPE_without_miss": 25.4463
+  },
+  "refit_time_s": 412.08,
+  "test_total_forecast_units": 6613659.0,
+  "test_weekly_forecast": {
+    "2024-12-02": 1697154.2,
+    "2024-12-09": 1640072.4,
+    "2024-12-16": 1804924.5,
+    "2024-12-23": 1471507.6
+  },
+  "restock_exercise": {
+    "total_order_no_safety_units": 3695802,
+    "total_order_with_safety_units": 5069810,
+    "z_critical_fractile_80pct": 0.8416,
+    "global_rel_std_val": 0.2665,
+    "scenarios": {
+      "Permintaan = -15% dari prediksi": {
+        "Cost_NoSafety_Rp": 923591104.0,
+        "Cost_WithSafety_Rp": 2219081984.0,
+        "Saving_Rp": -1295490816.0
+      },
+      "Permintaan = Sesuai prediksi": {
+        "Cost_NoSafety_Rp": 0.0,
+        "Cost_WithSafety_Rp": 1295490688.0,
+        "Saving_Rp": -1295490688.0
+      },
+      "Permintaan = +15% dari prediksi": {
+        "Cost_NoSafety_Rp": 3694364416.0,
+        "Cost_WithSafety_Rp": 371899648.0,
+        "Saving_Rp": 3322464768.0
+      },
+      "Aktual Validasi (Empiris Nov 2024)": {
+        "Cost_NoSafety_Rp": 2392474112.0,
+        "Cost_WithSafety_Rp": 1952386944.0,
+        "Saving_Rp": 440087168.0
+      }
+    }
+  },
+  "total_runtime_s": 1065.05
+}

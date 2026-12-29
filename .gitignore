@@ -1,0 +1,21 @@
+# Python environments and generated outputs
+.venv/
+.cache/
+tmp/
+__pycache__/
+*.pyc
+
+# Supplied datasets and local extracted data
+data/*
+!data/.gitkeep
+
+# Model binaries stay local. Summary JSON and charts are kept with the code so
+# the report can be reviewed without rerunning the full training jobs.
+models/*
+outputs/*
+reports/*
+!models/.gitkeep
+!outputs/.gitkeep
+!reports/.gitkeep
+!outputs/task*_summary.json
+!outputs/task*.png
