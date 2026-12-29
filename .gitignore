@@ -1,0 +1,17 @@
+# Datasets (NEVER push raw data to GitHub)
+data/
+uas_ml_data/
+*.zip
+*.parquet
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+venv/
+.venv/
+ml_venv/
+
+# OS
+.DS_Store
+Thumbs.db
